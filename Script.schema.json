@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "Brief": {
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        },
+        "seconds": {
+          "maximum": 300,
+          "minimum": 5,
+          "title": "Seconds",
+          "type": "integer"
+        },
+        "features": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Features",
+          "type": "array"
+        }
+      },
+      "required": [
+        "product",
+        "seconds",
+        "features"
+      ],
+      "title": "Brief",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "feature_id": {
+          "title": "Feature Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "narration": {
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "screen": {
+          "minLength": 1,
+          "title": "Screen",
+          "type": "string"
+        }
+      },
+      "required": [
+        "feature_id",
+        "start",
+        "end",
+        "narration",
+        "screen"
+      ],
+      "title": "Scene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/Brief"
+    },
+    "mode": {
+      "enum": [
+        "Template",
+        "Gemini",
+        "Fallback"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "prompt_version": {
+      "default": "v3.1",
+      "enum": [
+        "v2",
+        "v3",
+        "v3.1"
+      ],
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source",
+    "mode",
+    "warnings",
+    "scenes"
+  ],
+  "title": "Script",
+  "type": "object"
+}

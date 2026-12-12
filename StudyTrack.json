@@ -1,0 +1,29 @@
+{
+  "source": {
+    "product": "StudyTrack",
+    "seconds": 30,
+    "features": [
+      "Create a study task",
+      "Mark a task as complete"
+    ]
+  },
+  "mode": "Template",
+  "prompt_version": "v3.1",
+  "warnings": [],
+  "scenes": [
+    {
+      "feature_id": "F1",
+      "start": 0,
+      "end": 15,
+      "narration": "Imagine you have a computer networks exam tomorrow. Let's create a study task. For this example, we'll call the task “Revise network protocols.”",
+      "screen": "Show: Create a study task. Use “Revise network protocols” as the sample task. Keep the name in view."
+    },
+    {
+      "feature_id": "F2",
+      "start": 15,
+      "end": 30,
+      "narration": "You've finished studying for the day. Finally, let's mark a task as complete. Watch how the task looks before and after this step.",
+      "screen": "Show: Mark a task as complete. Hold on the unfinished task, mark it complete, then pause on the result."
+    }
+  ]
+}
