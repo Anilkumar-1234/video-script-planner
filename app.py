@@ -10,29 +10,85 @@ from export_pdf import make_pdf
 from planner import Brief, generate
 
 st.set_page_config(page_title="Video Script Planner", page_icon="🎬", layout="wide")
-st.markdown("""
+st.html("""
 <style>
-.block-container {max-width:1250px; padding-top:4.5rem}
-[data-testid="stForm"], [data-testid="stExpander"] {background:white; border-color:#dce4ea}
-[data-testid="stForm"] {padding:1.3rem}
-h1 {letter-spacing:-1.6px; font-size:2.2rem}
-h3 {letter-spacing:-.6px}
-.scene {background:white; border:1px solid #dce4ea; border-radius:15px;
-        margin-bottom:12px; padding:20px 23px; color:#17293d; overflow-wrap:anywhere}
-.scene header {display:flex; align-items:center; justify-content:space-between; gap:10px;
-               padding-bottom:13px; border-bottom:1px solid #e1e7ec}
-.scene strong {color:#00675f; font-size:16px; font-variant-numeric:tabular-nums}
-.scene small {color:#536678; font-size:13px}
-.scene label {display:block; font-size:11px; color:#536678; font-weight:700;
-              letter-spacing:1.3px; margin:15px 0 5px}
-.scene .voice {font-size:18px; line-height:1.55}
-.scene .screen {color:#3b5469; font-size:15px; line-height:1.5}
+.block-container {max-width:1300px; padding:4rem 4% 3rem}
+[data-testid="stAppViewContainer"] {background:#f2f5f7}
+[data-testid="stHeader"] {background:transparent}
+[data-testid="stForm"],[data-testid="stExpander"],.st-key-brief_panel,.scene {
+ background:#fff; border:1px solid #dce4e9; border-radius:16px;
+ box-shadow:0 3px 6px #102c4204, 0 8px 22px #102c4203;
+}
+.st-key-brief_panel {padding:22px}
+.st-key-brief_panel [data-testid="stForm"] {border:none; padding:0; box-shadow:none}
+.st-key-brief_panel [data-baseweb="input"],.st-key-brief_panel [data-baseweb="textarea"] {
+ border:1px solid #d9e2e7; border-radius:9px;
+}
+.st-key-brief_panel [data-baseweb="input"]:focus-within,
+.st-key-brief_panel [data-baseweb="textarea"]:focus-within {border-color:#008477}
+.st-key-brief_panel [data-testid="stWidgetLabel"] p {font-weight:600; color:#23394c}
+[data-testid="stFormSubmitButton"] button,[data-testid="stDownloadButton"] button {
+ border-radius:9px; min-height:44px; font-weight:600;
+}
+.banner {display:flex; align-items:center; gap:22px; overflow:hidden; margin:0 0 10px;
+ padding:26px 32px; border-radius:18px; background:linear-gradient(112deg,#0b1f34 20%,#103f4a);
+ color:white; font-family:Arial,sans-serif}
+.banner .play {width:54px; height:54px; flex:none; background:#66edcd;
+ display:grid; place-items:center; border-radius:15px}
+.play:after {content:""; border-left:18px solid #0b2537; margin-left:4px;
+ border-top:12px solid transparent; border-bottom:12px solid transparent}
+.banner h1 {font:700 34px/1.18 Arial,sans-serif; color:#fff; letter-spacing:-1.1px; margin:0; padding:0}
+.banner .intro {font-size:15px; color:#d0e4ed; margin-top:7px}
+.wave {margin-left:auto; width:29%; display:flex; align-items:center; gap:4px; justify-content:end}
+.wave i {flex:1; max-width:4px; background:#65ddc6; border-radius:3px}
+.section-title {font:700 21px/1.3 Arial,sans-serif; color:#10293e; letter-spacing:-.55px}
+.overview {display:flex; flex-wrap:wrap; gap:8px 14px; justify-content:space-between;
+ align-items:center; margin:3px 0 9px}
+.overview .section-title {overflow-wrap:anywhere; max-width:100%}
+.meta {color:#486176; font-size:14px}
+.timeline {display:flex; gap:3px; margin:12px 0 5px; height:7px; overflow:hidden; border-radius:6px}
+.timeline span {background:#078579}
+.timeline span:nth-child(even) {background:#406793}
+.scene {padding:20px 23px; overflow-wrap:anywhere; color:#142d42}
+.scene .stamp {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;
+ gap:8px; color:#52697b; font-size:13px}
+.stamp strong {font:700 15px/1.4 Consolas,monospace; color:#006f62;
+ background:#e4f7f1; padding:5px 10px; border-radius:6px}
+.scene .tag {font:700 11px/1.3 Arial,sans-serif; letter-spacing:1.35px;
+ color:#526778; margin:16px 0 5px}
+.scene .voice {font-size:18px; line-height:1.48}
+.scene .screen {font-size:15px; line-height:1.5; color:#364f66}
+.scene .shot {border-left:3px solid #9ec4d6; padding-left:14px; margin-top:16px}
+.scene .shot .tag {margin-top:0}
+@media(max-width:900px) {.wave {display:none}.banner h1 {font-size:28px}}
+@media(max-width:640px) {
+ .block-container {padding:3.8rem 14px 2rem}
+ .banner {padding:20px 16px; gap:12px}
+ .banner .play {width:38px; height:38px; border-radius:10px}
+ .banner h1 {font-size:22px; letter-spacing:-.6px}
+ .banner .intro {font-size:13px}
+ .scene,.st-key-brief_panel {padding:16px}
+ .scene .voice {font-size:16px}
+}
 </style>
-""", unsafe_allow_html=True)
-st.title("Video Script Planner")
-left, right = st.columns([2, 3], gap="large")
-with left:
-    st.subheader("Product brief")
+""")
+
+# Decorative waveform in the title area. The bar below the product name uses real scene lengths.
+heights = [7, 14, 9, 21, 35, 17, 27, 43, 20, 11, 17, 34, 56, 40, 22, 32, 15,
+           8, 18, 37, 25, 49, 62, 36, 28, 16, 10, 22, 44, 33, 14, 23, 9, 18, 7]
+bars = "".join(f'<i style="height:{height}px"></i>' for height in heights)
+st.html(f"""
+<div class="banner">
+  <div class="play" aria-hidden="true"></div>
+  <div><h1>Video Script Planner</h1>
+  <div class="intro">Plan the voiceover and screen action for each scene.</div></div>
+  <div class="wave" aria-hidden="true">{bars}</div>
+</div>
+""")
+
+left, right = st.columns([4, 7], gap="medium")
+with left, st.container(key="brief_panel"):
+    st.html('<div class="section-title">Product brief</div>')
     engine = st.radio("Generator", ["Gemini", "Local template"], horizontal=True)
     api_key = st.text_input("Gemini API key", type="password", autocomplete="off",
                             help="Session only. The key stays out of the downloaded files.")
@@ -66,34 +122,49 @@ with left:
 def show_scene(scene):
     words = len(scene.narration.split())
     pause = max(0, scene.end - scene.start - words / 2)
-    st.markdown(f"""
+    st.html(f"""
     <div class="scene">
-      <header><strong>{timecode(scene.start)} – {timecode(scene.end)}</strong>
-      <small>{escape(scene.feature_id)} &nbsp;·&nbsp; {words} words &nbsp;·&nbsp; ~{pause:g}s for actions</small></header>
-      <label>VOICEOVER</label><div class="voice">{escape(scene.narration)}</div>
-      <label>ON SCREEN</label><div class="screen">{escape(scene.screen)}</div>
-    </div>""", unsafe_allow_html=True)
+      <div class="stamp"><strong>{timecode(scene.start)} – {timecode(scene.end)}</strong>
+        <span>{escape(scene.feature_id)} &nbsp; / &nbsp; {words} words &nbsp; / &nbsp; ~{pause:g}s for actions</span>
+      </div>
+      <div class="tag">VOICEOVER</div>
+      <div class="voice">{escape(scene.narration)}</div>
+      <div class="shot"><div class="tag">ON SCREEN</div>
+      <div class="screen">{escape(scene.screen)}</div></div>
+    </div>""")
+
+
+def show_timeline(plan, sample=False):
+    words = sum(len(scene.narration.split()) for scene in plan.scenes)
+    segments = "".join(f'<span style="flex:{scene.end - scene.start}"></span>'
+                       for scene in plan.scenes)
+    mode = "Sample · Local template" if sample else plan.mode
+    count = len(plan.scenes)
+    st.html(f"""
+    <div class="overview">
+      <div class="section-title">{escape(plan.source.product)}</div>
+      <div class="meta">{escape(mode)}</div>
+    </div>
+    <div class="meta">Script timeline &nbsp; / &nbsp; {timecode(plan.source.seconds)}
+    &nbsp; / &nbsp; {count} {"scene" if count == 1 else "scenes"} &nbsp; / &nbsp; {words} words</div>
+    <div class="timeline" aria-hidden="true">{segments}</div>""")
+    for note in plan.warnings:
+        st.warning(note)
+    for scene in plan.scenes:
+        show_scene(scene)
+    st.caption("Action time assumes 120 spoken words per minute. Rehearse to check pacing.")
 
 
 with right:
     plan = st.session_state.get("plan")
-    st.subheader("Script timeline")
-    if plan is None and submitted:
+    if plan is not None:
+        show_timeline(plan)
+    elif submitted:
         st.info("Correct the product brief to generate a timeline.")
-    elif plan is None:
-        st.caption("StudyTrack sample · Local template · Generate to use your own brief")
+    else:
         sample = Brief(product="StudyTrack", seconds=30,
                        features=["Create a study task", "Mark a task as complete"])
-        display = generate(sample)
-    else:
-        display = plan
-        st.text(f"{plan.source.product}  ·  {plan.mode}  ·  {len(plan.scenes)} scenes  ·  {plan.source.seconds}s")
-        for message in plan.warnings:
-            st.warning(message)
-    if plan or not submitted:
-        for scene in display.scenes:
-            show_scene(scene)
-        st.caption("Action time assumes 120 spoken words per minute. Rehearse to check pacing.")
+        show_timeline(generate(sample), sample=True)
     if plan:
         pdf, structured = st.columns(2)
         pdf.download_button("Download PDF", make_pdf(plan), "script.pdf", "application/pdf",
